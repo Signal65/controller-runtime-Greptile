@@ -279,7 +279,10 @@ func (c *multiNamespaceCache) List(ctx context.Context, list client.ObjectList, 
 		return err
 	}
 
-	allItems := []runtime.Object{}
+	allItems, err := apimeta.ExtractList(list)
+	if err != nil {
+		return err
+	}
 
 	limitSet := listOpts.Limit > 0
 
